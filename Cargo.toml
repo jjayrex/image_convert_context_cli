@@ -1,0 +1,18 @@
+[package]
+name = "image_convert_context"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+
+[package.metadata.winresource]
+ProductName = "Image Converter"
+FileDescription = "Simplistic image converting CLI"
+LegalCopyright = "JJayRex"
+
+[dependencies]
+anyhow = "1.0.100"
+image = { version = "0.25.8", default-features = false, features = ["png", "jpeg", "bmp", "ico", "webp", "gif"] }
+
+[build-dependencies]
+winresource = "0.1.23"
+
