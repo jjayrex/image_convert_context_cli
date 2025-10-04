@@ -83,13 +83,6 @@ fn convert(input: &str, fmt: ImageFormat) -> Result<()> {
     // Load once
     let img = image::open(in_path).with_context(|| format!("decoding {:?}", in_path))?;
 
-    // ICO: write a multi-size icon using the `ico` crate (better Windows compatibility)
-    // if fmt == ImageFormat::Ico {
-    //     save_ico_multi(&img, &out_path)?;
-    //     return Ok(());
-    // }
-
-    // Other formats: let `image` handle it
     img.save_with_format(&out_path, fmt)
         .with_context(|| format!("encoding {:?}", out_path))?;
 
@@ -107,19 +100,3 @@ fn ext_for(fmt: ImageFormat) -> &'static str {
         _ => "img",
     }
 }
-
-// Nice multi-size ICO for Windows: 256, 128, 64, 48, 32, 16
-// fn save_ico_multi(img: &DynamicImage, out_path: &Path) -> Result<()> {
-//     use ico::{IconDir, IconDirEntry, IconImage, ResourceType};
-//     use image::imageops::FilterType;
-//
-//     let mut dir = IconDir::new(ResourceType::Icon);
-//     for &size in &[256u32, 128, 64, 48, 32, 16] {
-//         let resized = img.clone().resize_exact(size, size, FilterType::Lanczos3).into_rgba8();
-//         let icon_img = IconImage::from_rgba_data(size, size, resized.into_raw());
-//         dir.add_entry(IconDirEntry::encode(&icon_img)?);
-//     }
-//     let file = std::fs::File::create(out_path)?;
-//     dir.write(file)?;
-//     Ok(())
-
